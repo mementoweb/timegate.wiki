@@ -13,7 +13,7 @@ With this setup, there are two steps to make those resources Memento compliant.
 * Append the required Memento HTTP headers to the current ones. The mandatory headers are links to the TimeGate from original resources and Mementos. And additionally, Mementos need to advertise their dates using a `Memento-Datetime:` header.
 
 
-A handler will typically talk to an API to get the list of archives, along with their dates, and return it to the TimeGate. If no API is present, it is possible to use scraping or even data-base call. Anything will do. All the logic of the Memento date time negotiation is done by the TimeGate.
+A handler is a python file that will typically talk to an API to get the list of archives, along with their dates, and return it to the TimeGate. If no API is present, it is possible to use page scraping or even data-base queries. Anything will do. All the logic of the Memento date time negotiation is then done by the TimeGate.
 
 ## Getting Started
 Start by [reading the guide](https://github.com/mementoweb/timegate/wiki/Getting-Started) for comprehensive information about the TimeGate server.
@@ -23,6 +23,6 @@ Start by [reading the guide](https://github.com/mementoweb/timegate/wiki/Getting
 * [uWSGI](http://uwsgi-docs.readthedocs.org/en/latest/) 
 
 ## License
-
+See the [LICENSE](https://github.com/mementoweb/timegate/blob/master/LICENSE) file.
 
 
