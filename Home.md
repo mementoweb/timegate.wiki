@@ -9,9 +9,9 @@ Example
 ![Image](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/uris_example.png)
 
 With this setup, there are two steps to make such web resources Memento compliant.
-* Run the TimeGate server with your custom handler. The handler is the piece of code that is specific to the resources. It needs to implement either of the following:
-  - Given a URI-R, return the list of dated URI-Ms.
-  - Given a URI-R and a date time, return one single dated URI-M.
+* Run the TimeGate server with your custom handler. The handler is the piece of code that is specific to the resources. It needs to implement either one of the following:
+  - Given a URI-R, return the list of URI-Ms along with their respective dates.
+  - Given a URI-R and a date time, return one single URI-M along with its date.
 * Add HTTP headers required by the Memento protocol to responses from the Original Resource and its Mementos:
   - For the Original Resource, add a "Link" header that points at its TimeGate
   - For each Memento, add a "Link" header that points at the TimeGate
