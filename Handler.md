@@ -1,8 +1,10 @@
 ![code_architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/code_architecture.png)
 
-A Handler is an API-specific piece of code that plugs into the TimeGate to match any kind of API.
-The handlers are kept as simple as possible. They require to have only the following:
+
+A handler is a python file that will typically talk to an API to get the list of archives, along with their dates, and return it to the TimeGate. If no API is present, it is possible to use page scraping or even data-base queries. Anything will do. All the logic of the Memento date time negotiation is then done by the TimeGate.
+
+They require to have only the following:
 
 - A handler must extend the `Handler` base-class, and it must be the only python class to do so.
 - Implement the `get_all_mementos(self, uri_r)` function. This function is called by the TimeGate to retrieve the history an original resource `uri_r`.
