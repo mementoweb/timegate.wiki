@@ -6,18 +6,20 @@ For clarity, we will use the following naming throughout the documentation.
 * We refer the TimeGate server handling date time negotiation as the **TimeGate**.
 
 ### Client, Server and TimeGate
-This figure represents the current situation; Without date time negotiation, the client has to find by hand the URIs for the previous versions of a web resource. If they exists.
+This figure represents the current situation; Without date time negotiation, the client has to find by hand the URIs for the previous versions of a web resource. If they exists:
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server.png)
-The future components of the systems are the TimeGate and Memento HTTP headers at the web server's side.
+The future components of the systems are the TimeGate and Memento HTTP headers at the web server's side:
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server_tg.png)
-With it, the client now gets the address of the TimeGate when retrieving an Original Resource or Mementos and then can use date time negotiation to get URIs of versions at other points in time.
+With it, the client now gets the address of the TimeGate when retrieving an Original Resource or a Memento and then can use date time negotiation to get URIs of versions at other points in time:
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/sequence.png)
 
 
 ### Architecture
+The TimeGate will manage the framework's logic in a generic manner. However, every web server has its specific way to store snapshots and to construct the URI-Ms. Thus, a specific plugin must be written for every web server. Such a plugin is called a handler. A handler will typically talk to an API to return the list of URI-Ms given a URI-R, but there are several alternatives to this setup.
+
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/architecture.png)
 
