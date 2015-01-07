@@ -29,4 +29,5 @@ The Memento protocol mainly works with HTTP headers. Add the [required headers](
 ### Configuring the server
 Finally, edit the [config.ini](https://github.com/mementoweb/timegate/wiki/Configuration) file to match your server characteristics. 
 
-That's 
+### Memento compliance
+That's it. The basic functionalities are here and your web server is now Memento compliant. See the [wiki page](https://github.com/mementoweb/timegate/wiki/Advanced-Features) for advanced features.
