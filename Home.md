@@ -1,10 +1,10 @@
-# Memento TimeGate
+### Memento TimeGate
 Make your website [Memento](http://www.mementoweb.org) compliant in a few easy steps.
 
-# Getting Started
+### Getting Started
 Follow the [simple steps](https://github.com/mementoweb/timegate/wiki/Getting-Started) to get started
 
-# Index
+### Index
 * [Getting Started](https://github.com/mementoweb/timegate/wiki/Getting-Started)
 * [Memento](https://github.com/mementoweb/timegate/wiki/Memento)
   - [HTTP Response Headers](https://github.com/mementoweb/timegate/wiki/HTTP-Response-Headers)
