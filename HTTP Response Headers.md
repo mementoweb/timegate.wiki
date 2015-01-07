@@ -20,4 +20,4 @@ Using the previous example, and supposing a TimeGate server is running at `http:
 * The `Link` header is a standard header to which new values are added.
   - A link to the TimeGate with relation `rel="timegate"` must be included in all Memento or Original Resource responses.
   - A link to the Original Resource with relation `rel="original"` must be included in all Memento responses.
-  - Such link cannot be in an Original Resource response.
+  - Link with relation `rel="original"` cannot be in an Original Resource response.
