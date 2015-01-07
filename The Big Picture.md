@@ -7,8 +7,7 @@ For clarity, we will use the following naming throughout the documentation.
 
 ### Client, Server and TimeGate
 This figure represents the current situation; Without date time negotiation, the client has to find by hand the URIs for the previous versions of a web resource. If they exists:
-![architecture]
-(https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server.png)
+![image](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server.png)
 The future components of the systems are the TimeGate and Memento HTTP headers at the web server's side:
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server_tg.png)
