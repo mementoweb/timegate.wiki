@@ -1,7 +1,9 @@
+## Memento and HTTP
 The Memento framework requires specific HTTP headers in order to work properly. They must be added to the server's response headers for any Original Resources or Mementos request.
 
 Intuitively, a user needs to be able to know which server to contact to do the time negotiation. Hence a link to the TimeGate is needed from both the Original Resource and the Mementos. Additionally, a Memento is defined by what Original Resource it is the snapshot of, and the date time at which it was created. Thus, it must carry a link to its Original Resource and a date time information. 
 
+## Example
 Let's take the following example: Suppose a server is handling requests for the following URIs.
 ![Image](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/uris_example.png)
 
@@ -14,7 +16,7 @@ Each time a server responds to requests for any of these URIs, standards HTTP he
 Using the previous example, and supposing a TimeGate server is running at `http://example.com/timegate/`, Memento HTTP response headers for the Original Resource and one Memento look as follows.
 ![Image](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/headers_example.png)
 
-# To sum up
+## To sum up
 
 * The `Memento-Datetime:` header is a Memento-specific header which value is the [rfc1123](http://tools.ietf.org/html/rfc1123)-date of the Memento.
   - It must be included in any response to a Memento request.
