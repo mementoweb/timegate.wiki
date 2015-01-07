@@ -8,7 +8,6 @@ To make web resources fully Memento compliant, two things need to be done.
 - Because the server is generic, a handler must be plugged in to match a specific website.
 - The Memento framework requires the add of HTTP headers on the resource's server.
 
-Follow the steps 
 ### The big picture
 The first thing to do is to understand [how the program is structured](https://github.com/mementoweb/timegate/wiki/Architecture).
 
