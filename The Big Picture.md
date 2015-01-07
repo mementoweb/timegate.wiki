@@ -2,8 +2,8 @@
 For clarity, we will use the following naming throughout the documentation.
 * Suppose you have a web resource identified by some URI. We call the resource the **Original Resource** and refer to its URI as **URI-R**.
 * Suppose you have a snapshot of what this URI-R looked like in the past. We call such a snapshot a **Memento** and we refer to its URI as **URI-M**. There could be many snapshots of URI-R, taken at different moments in time, each with their distinct URI-Mi.
-* We refer the server handling requests for URI-Rs and URI-Ms as the **web server**.
-* We refer the TimeGate server as the **TimeGate**.
+* We refer the server handling requests for Original Resources and Mementos as the **web server**.
+* We refer the TimeGate server handling date time negotiation as the **TimeGate**.
 
 ### Client, Server and TimeGate
 Without date time negotiation, the client has to find by hand the previous version of a web resource. If it exists.
