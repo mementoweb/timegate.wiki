@@ -6,13 +6,16 @@ For clarity, we will use the following naming throughout the documentation.
 * We refer the TimeGate server handling date time negotiation as the **TimeGate**.
 
 ### Client, Server and TimeGate
-Without date time negotiation, the client has to find by hand the previous version of a web resource. If it exists.
+This figure represents the current situation; Without date time negotiation, the client has to find by hand the URIs for the previous versions of a web resource. If they exists.
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server.png)
+The future components of the systems are the TimeGate and Memento HTTP headers at the web server's side.
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server_tg.png)
+With it, the client now gets the address of the TimeGate when retrieving an Original Resource or Mementos and then can use date time negotiation to get URIs of versions at other points in time.
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/sequence.png)
+
 
 ### Architecture
 ![architecture]
