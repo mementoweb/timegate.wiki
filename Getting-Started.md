@@ -4,14 +4,23 @@ TimeGate is a [WSGI](http://wsgi.readthedocs.org/en/latest/) server allows simpl
 TimeGate is a generic server that sits between a Memento client and any type of resource version API to enable easy implementation Datetime negotiation for the resources.
 The server manages all the content negotiation logic, from request processing, best memento query and selection to response headers creation.
 
-
 ### The big picture
-
 The first thing to do is to understand [architecture](https://github.com/mementoweb/timegate/wiki/Architecture)
 
-### Downloading and installing the server
-
+### Download and install the server
 [Download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
+
+### Running the TimeGate
+Then try running the TimeGate server with one of the handler that is already provided.
+To start it, there are two possibilities:
+- Either execute `uwsgi --http :9999 --wsgi-file core/application.py --master` to start it on `localhost:9999`. Add the option `--pidfile /path/to/file.pid` to store the process ID in a file.
+- Or edit the uWSGI configuration in conf/timegate.ini and then execute `uwsgi conf/timegate.ini`
+
+To stop the server:
+- Simply use `CTRL+C` if it is running in foreground.
+- To use the server in background, store the PID and stop it using `uwsgi --stop /path/to/file.pid`.
+
+
 
 ### Handler
 
@@ -37,15 +46,6 @@ Handlers examples are provided for several APIs:
 - [awoiaf.westeros.org](http://awoiaf.westeros.org/index.php/Main_Page)
 
 Other scraping Handlers examples are provided for resources without any API.
-
-## Running and stopping the server
-To start it, there are two possibilities:
-- Either execute`uwsgi --http :PORT --wsgi-file core/application.py --master [--pidfile /path/to/file.pid]`
-- Or edit the uWSGI configuration in conf/timegate.ini and then execute `uwsgi conf/timegate.ini`
-
-To stop the server:
-- Simply use `CTRL+C` if it is running in foreground.
-- To use the server in background, store the pid in a file and stop it using `uwsgi --stop /path/to/file.pid`.
 
 ## Configuring the server
 Config file: `conf/config.ini`
