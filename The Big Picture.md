@@ -1,4 +1,11 @@
-### 
+### Client, Server and TimeGate
+![architecture]
+(https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server.png)
+![architecture]
+(https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server_tg.png)
+![architecture]
+(https://raw.githubusercontent.com/mementoweb/timegate/master/doc/sequence.png)
+
 ### Architecture
 ![architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/architecture.png)
