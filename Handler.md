@@ -14,11 +14,13 @@ All URI fields must be strings and all Date fields must be strings, [ISO 8601](h
 - If the API cannot return the entire history for a resource, the handler must implement the `get_memento(self, uri_r, date)` function. This function will be called by the TimeGate to retrieve the best Memento for `uri_` at the date `date`.
 In this case, the return value will contain only one pair: `(uri_m, date)` which is the best memento that the handler could provide taking into account the limits of the API.
 
+An example handler is provided in`core/extension/` and can be edited to match your web server's requirements:
+- `example.py`
 
-Handlers examples are provided for several APIs:
-- [GitHub.com](https://developer.github.com/v3/)
-- [arXiv.org](http://arxiv.org/help/oa/index)
-- [wikipedia.org](https://www.wikipedia.org)
-- [awoiaf.westeros.org](http://awoiaf.westeros.org/index.php/Main_Page)
+Other handlers examples are provided for real world APIs in `core/extensions_all/`:
+- [arXiv.org](http://arxiv.org/help/oa/index): `arxiv.py`
+- [wikipedia.org](https://www.wikipedia.org): `wikipedia.py`
+- [GitHub.com](https://developer.github.com/v3/): `github.py`
 
-Other scraping Handlers examples are provided for resources without any API.
+Other scraping Handlers examples are provided for real world resources without any API:
+- [Canadian Web Archives](http://www.collectionscanada.gc.ca/webarchives/) `can.py`
