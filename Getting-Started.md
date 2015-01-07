@@ -9,7 +9,7 @@ To make web resources that lies on a server fully Memento compliant, two things 
 
 # Steps
 ### The big picture
-The first thing to do is to understand [how the program is structured](https://github.com/mementoweb/timegate/wiki/Architecture).
+The first thing to do is to understand [how the program is structured](https://github.com/mementoweb/timegate/wiki/The-Big-Picture).
 
 ### Download and install the server
 Now [download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
