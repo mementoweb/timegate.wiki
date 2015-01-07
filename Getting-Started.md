@@ -4,8 +4,12 @@ TimeGate is a [WSGI](http://wsgi.readthedocs.org/en/latest/) server that allows 
 TimeGate is a generic server that sits between a Memento client and any type of resource version API to enable easy implementation Datetime negotiation for the resources.
 The server manages all the content negotiation logic, from request processing, best memento query and selection to response headers creation.
 
+To make web resources fully Memento compliant, two things need to be done.
+- Because the server is generic, a handler must be plugged in to match a specific website.
+- The Memento framework requires HTTP headers. 
+
 ### The big picture
-The first thing to do is to understand the [architecture](https://github.com/mementoweb/timegate/wiki/Architecture) of the program.
+The first thing to do is to understand [how the](https://github.com/mementoweb/timegate/wiki/Architecture) of program is structured.
 
 ### Download and install the server
 [Download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
