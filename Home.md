@@ -1,5 +1,5 @@
 ### Memento TimeGate
-Make your website [Memento](http://www.mementoweb.org) compliant in a few easy steps.
+Make your web resources Memento compliant in a few easy steps.
 
 ### Getting Started
 Follow the [simple steps](https://github.com/mementoweb/timegate/wiki/Getting-Started) to get started
