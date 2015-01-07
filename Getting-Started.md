@@ -7,7 +7,7 @@ To make web resources that lies on a server fully Memento compliant, two things 
 - The TimeGate is generic, so a handler must be plugged in to match the specific web server.
 - The Memento framework uses specific HTTP headers, so they must be added to the resource's web server responses.
 
-Follow the steps to get started.
+# Steps
 ### The big picture
 The first thing to do is to understand [how the program is structured](https://github.com/mementoweb/timegate/wiki/Architecture).
 
