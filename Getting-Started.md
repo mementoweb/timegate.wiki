@@ -12,7 +12,7 @@ To make web resources that lies on a server fully Memento compliant, two things 
 The first thing to do is to understand [how the program is structured](https://github.com/mementoweb/timegate/wiki/Architecture).
 
 ### Download and install the server
-[Download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
+Now [download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
 
 ### Running the TimeGate
 Then try starting the TimeGate server with one of the handler that is already provided.
