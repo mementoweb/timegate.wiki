@@ -5,20 +5,15 @@ TimeGate is a generic server that sits between a Memento client and any type of 
 The server manages all the content negotiation logic, from request processing, best memento query and selection to response headers creation.
 
 
-## Architecture
+### The big picture
 
-![architecture]
-(https://raw.githubusercontent.com/mementoweb/timegate/master/doc/architecture.png)
+The first thing to do is to understand [architecture](https://github.com/mementoweb/timegate/wiki/Architecture)
 
-The system can be seen as three components.
+### Downloading and installing the server
 
-- The Memento user who wishes to retrieve an older version of a resource
-- The entity where the active version (original URI) and revisions (mementos) can be accessed. This entity must provide a version access API.
-- The TimeGate which itself is composed of two main elements:
-  - One API-specific handler
-  - The generic TimeGate code
+[Download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
 
-## Handler
+### Handler
 
 ![code_architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/code_architecture.png)
@@ -62,4 +57,3 @@ Config file: `conf/config.ini`
 - `cache_refresh_time` Time in seconds, for which it is assumed that a TimeMap didn't change. Any TimeGate request for a datetime past this period (or any TimeMap request past this period) will trigger a refresh of the cached value. Default 3600 seconds
 - `cache_directory` Relative path for data and lock files
 - `cache_max_size` The maximum size of the cache directory, in MB. The cache will start deleting values before this limit is reached.
-
