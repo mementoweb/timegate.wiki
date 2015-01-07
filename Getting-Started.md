@@ -6,10 +6,11 @@ The server manages all the content negotiation logic, from request processing, b
 
 To make web resources fully Memento compliant, two things need to be done.
 - Because the server is generic, a handler must be plugged in to match a specific website.
-- The Memento framework requires HTTP headers. 
+- The Memento framework requires the add of HTTP headers on the resource's server.
 
+Follow the steps 
 ### The big picture
-The first thing to do is to understand [how the](https://github.com/mementoweb/timegate/wiki/Architecture) of program is structured.
+The first thing to do is to understand [how the program is structured](https://github.com/mementoweb/timegate/wiki/Architecture).
 
 ### Download and install the server
 [Download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
@@ -25,7 +26,7 @@ To stop the server:
 - To use the server in background, store the PID and stop it using `uwsgi --stop /path/to/file.pid`.
 
 ### Handler
-Once the server is running with an example handler, [edit it or create a new one](https://github.com/mementoweb/timegate/wiki/Handler) to match your website's specifications.
+Once the server is running with a handler that was provided, [edit it or create a new one](https://github.com/mementoweb/timegate/wiki/Handler) to match your website's specifications.
 
 ### Memento Headers
 The Memento protocol mainly works with HTTP headers. Add the [required headers](https://github.com/mementoweb/timegate/wiki/HTTP-Response-Headers) to your website's HTTP responses. 
