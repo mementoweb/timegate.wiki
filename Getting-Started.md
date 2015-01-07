@@ -1,6 +1,6 @@
 # Memento TimeGate
 
-TimeGate is a [WSGI](http://wsgi.readthedocs.org/en/latest/) server allows simple implementation of [Memento](http://mementoweb.org) TimeGate capabilities for a web resource having a version API.
+TimeGate is a [WSGI](http://wsgi.readthedocs.org/en/latest/) server that allows simple implementation of [Memento](http://mementoweb.org) capabilities for a web resource having a version API.
 TimeGate is a generic server that sits between a Memento client and any type of resource version API to enable easy implementation Datetime negotiation for the resources.
 The server manages all the content negotiation logic, from request processing, best memento query and selection to response headers creation.
 
@@ -26,5 +26,7 @@ Once the server is running with an example handler, [edit it or create a new one
 ### Memento Headers
 The Memento protocol mainly works with HTTP headers. Add the [required headers](https://github.com/mementoweb/timegate/wiki/HTTP-Response-Headers) to your website's HTTP responses. 
 
-## Configuring the server
+### Configuring the server
 Finally, edit the [config.ini](https://github.com/mementoweb/timegate/wiki/Configuration) file to match your server characteristics. 
+
+That's 
