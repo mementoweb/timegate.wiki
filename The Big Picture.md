@@ -15,14 +15,14 @@ With it, the client now gets the address of the TimeGate when retrieving an Orig
 
 
 ### Architecture
-The TimeGate will manage the framework's logic in a generic manner. However, every web server has its specific way to store snapshots and to construct the URI-Ms. Thus, a specific plugin must be written for every web server. Such a plugin is called a handler. A handler will typically talk to an API to return the list of URI-Ms given a URI-R, but there are several alternatives to this setup.
+The TimeGate will manage the framework's logic in a generic manner. However, every web server has its specific way to store snapshots and to construct URI-Ms. Thus, a specific plugin must be written for every web server. Such a plugin is called a handler. A handler will typically talk to an API to return the list of URI-Ms given a URI-R, but there are several alternatives to this setup.
 
 ![architecture.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/architecture.png)
 
 The system can be seen as three components.
 
 - The Memento user who wishes to retrieve an older version of a resource
-- The entity where the active version (original URI) and revisions (mementos) can be accessed. This entity must provide a version access API.
+- The web server where the active version (original URI) and revisions (mementos) can be accessed. This entity must provide a way to access these versions. Typically through an API.
 - The TimeGate which itself is composed of two main elements:
   - One API-specific handler
   - The generic TimeGate code
