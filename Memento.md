@@ -10,4 +10,17 @@ The [Memento Framework](http://www.mementoweb.org/) leverages the need for the u
 - A prior version of an Original Resource is called a *Memento* and we refer to its URI as the *URI-M*. There could be many Mementos for one Original Resource. Each having its own URI-Mi and each encapsulating the state of the Original Resource at a specific point in time.
 - The TimeGate is the server which selects the best Memento of an Original Resource for a given datetime. This is where date time negotiation happens.
 
-### 
+### Requirements
+
+The first requirements is that Original Resources and Mementos must be accessible through their respective and unique URIs.
+The framework operates using HTTP headers to work. Headers of requests from/to the TimeGate are taken care of. However, Original Resources and Mementos require the add of new [headers](https://github.com/mementoweb/timegate/wiki/HTTP-Headers).
+
+### The Generic TimeGate
+
+The TimeGate is where most of the Memento magic happens. And its implementation is likely to be extremely close from one server to another. In this sense, its processing of HTTP requests / responses headers, its algorithms and logic can be abstracted and made generic.
+The only thing server-specific is the management of URIs and date times. Thus the generic TimeGate can fit any web server by providing it a way to retrieve a list of URI-Ms with their archival dates given a URI-R. This is made using [a custom handler](https://github.com/mementoweb/timegate/wiki/Handler).
+
+
+### More about Memento
+- Details about Memento are available in the [RFC 7089](http://www.mementoweb.org/guide/rfc/).
+- A [quick intro](http://www.mementoweb.org/guide/quick-intro/) is available on Memento's website.
