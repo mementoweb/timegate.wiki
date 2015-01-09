@@ -12,8 +12,8 @@ The [Memento Framework](http://www.mementoweb.org/) leverages the need for the u
 
 ### Requirements
 
-The first requirements is that Original Resources and Mementos must be accessible through their respective and unique URIs.
-The framework operates using HTTP headers to work. Headers of requests from/to the TimeGate are taken care of. However, Original Resources and Mementos require the add of new [headers](https://github.com/mementoweb/timegate/wiki/HTTP-Headers).
+- The first requirements is that Original Resources and Mementos must be accessible through their respective and unique URIs.
+- Also, the framework operates using HTTP headers to work. Headers of requests from/to the TimeGate are taken care of. However, Original Resources and Mementos require the add of new [headers](https://github.com/mementoweb/timegate/wiki/HTTP-Headers).
 
 ### The Generic TimeGate
 
