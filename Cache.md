@@ -13,7 +13,7 @@ The cache stores TimeMaps which is the return values of the handler function `ge
 
 For example, suppose you have a TimeMap that was cached at time `T`. Suppose you have a tolerance of `d` seconds. A TimeMap request arrives at time `R1`. A TimeGate request arrives at time `R2` with requested datetime j. 
 - A TimeMap request will be served from cache only if it arrives within the tolerance: `R1 <= T+d`. 
-- A TimeGate request will be served from cache only if the requested datetime happens within the tolerance: `j <= T+d`, no matter `R2`. This means that even if a cached value is old, the cache can still respond to TimeGate requests for requested datetimes that are until time T+d.
+- A TimeGate request will be served from cache only if the requested datetime happens within the tolerance: `j <= T+d`, no matter `R2`. This means that even if a cached value is old, the cache can still respond to TimeGate requests for requested datetimes that are until time `T+d`.
 - All other requests will be cache misses.
 
 ### Cache size
