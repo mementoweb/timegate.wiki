@@ -12,7 +12,7 @@ The first link will serve [regular Memento TimeMaps](http://www.mementoweb.org/g
 The other link will serve [JSON TimeMaps](http://mementoweb.org/timemap-json/).
 
 For example, suppose `http://www.example.com/resourceA` is the URI-R of an Original Resource.
-And suppose the TimeGate/TimeMap server's `host` configuration is set to `http://timegate.example.com`<
+And suppose the TimeGate/TimeMap server's `host` configuration is set to `http://timegate.example.com`
 Then, HTTP responses from the TimeGate will include the following:
 - `<http://timegate.example.com/timemap/link/http://www.example.com/resourceA>; rel="timemap"; type="application/link-format"`
 - `<http://timegate.example.com/timemap/json/http://www.example.com/resourceA>; rel="timemap"; type="application/json"`
