@@ -1,10 +1,19 @@
+# Resources-specific Handler 
+
+A handler is a python class that is plugged into the generic TimeGate to fit a specific technique a web server has to manage its Original Resources and Mementos. 
+Its role is simple: to retrieve the list of URI-Ms (with their archival dates) given a URI-R. It typically does so by connecting to an API.
+
+## Alternatives
+- If no API is present: The list can be retrieved from many different ways. Page scraping, rule-based or even in a static manner. Anything will do.
+- If the history cannot be retrieved entirely: The handler can implement an alternative function that returns one single URI-M and its archival datetime given both URI-R and the datetime the user requested. 
+- If the TimeGate's algorithms that select the best Memento for a requested date do not apply to the system:
+Implementing the alternative function could also be used to bypass these algorithms. This is particularly useful if there are restrictions, special cases or limitations for Mementos access. 
+
+## Requirements
 ![code_architecture]
 (https://raw.githubusercontent.com/mementoweb/timegate/master/doc/code_architecture.png)
 
-
-A handler is a python file that will typically talk to an API to get the list of archives, along with their dates, and return it to the TimeGate. If no API is present, it is possible to use page scraping or even data-base queries. Anything will do.
-
-They require to have the following:
+A handler require to have the following:
 
 - It must a python file placed in the `core.extension` module (which is the `core/extension/` folder). And it must be unique. If several classes are needed, consider adding the handler manually in the [configuration file](https://github.com/mementoweb/timegate/wiki/Configuration).
 - A handler must extend the `core.handler.Handler` base-class.
