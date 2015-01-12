@@ -8,9 +8,9 @@ The Mementos do not necessary need to be in the same web server as the Original 
 ### Client, Server and TimeGate
 This figure represents the current situation; Without date time negotiation, the client has to find by hand the URIs for the previous versions of a web resource. If they exists:
 ![client_server.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server.png)
-The future components of the systems are the TimeGate and Memento HTTP headers at the web server's side:
+To make this web resources Memento compliant, two things need to be added. The new components of the systems are the TimeGate and Memento HTTP headers at the web server's side:
 ![client_server_tg.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server_tg.png)
-With it, the client now gets the address of the TimeGate when retrieving an Original Resource or a Memento and then can use date time negotiation to get URIs of versions at other points in time:
+With these links, the client now gets the address of the TimeGate when retrieving an Original Resource or a Memento. Then, he can use datetime negotiation with the TimeGate to get the URI of an archived version (`URI-M2`) of the Original Resource at specific a point in time (`T2`):
 ![sequence.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/sequence.png)
 
 
