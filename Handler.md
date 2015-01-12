@@ -1,6 +1,6 @@
 # Resources-specific Handler 
 
-A handler is a python class that is plugged into the generic TimeGate to fit a specific technique a web server has to manage its Original Resources and Mementos. 
+A handler is a python class that is plugged into the generic TimeGate to fit any specific technique a web server has to manage its Original Resources and Mementos. 
 Its role is simple: to retrieve the list of URI-Ms (with their archival dates) given a URI-R. It typically does so by connecting to an API.
 
 ## Alternatives
