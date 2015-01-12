@@ -25,14 +25,15 @@ The return value must be a list of 2-tuples: `[(uri_m1, date1), (uri_m2, date2),
 The parameter `uri_r` is a Python string representing the requested URI-R.
 The parameter `date` is a Python `datetime.DateTime` object.
 In this case, the return value will contain only one 2-tuple: `(uri_m, date)` which is the best memento that the handler could provide taking into account the limits of the API.
-  * If both are implemented, `get_memento(uri_r, requested_date)` will always be used for TimeGate requests.
-  * If the [TimeMap advanced feature](https://github.com/mementoweb/timegate/wiki/Advanced-Features) is enabled, `get_all_mementos(uri_r)` must be implemented. 
 - Input parameters:
   * All parameter values `uri_r` are Python strings representing the user's requested URI-R.
   * All parameter values `requested_date`are `datetime.DateTime` objects representing the user's requested datetime.
 - Output return values:
   * All return values `uri_m` must be strings.
   * All return values `date` must be strings representing dates. Prefer the [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format for the dates.
+- Note that:
+  * If both functions are implemented, `get_memento(uri_r, requested_date)` will always be used for TimeGate requests.
+  * If the [TimeMap advanced feature](https://github.com/mementoweb/timegate/wiki/Advanced-Features) is enabled, `get_all_mementos(uri_r)` must be implemented. 
 
 ## Example
 A simple example handler is provided in`core/handler/` and can be edited to match your web server's requirements:
