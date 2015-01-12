@@ -20,11 +20,11 @@ A handler require to have the following:
 - Implement at least one of the following:
   * `get_all_mementos(uri_r)` class function: This function is called by the TimeGate to retrieve the history an original resource `uri_r`.
 The parameter `uri_r` is a Python string representing the requested URI-R.
-The return value must be a list of pairs: `[(uri_m1, date1), (uri_m2, date2), ...]` . Each pair `(uri_m, date)` contains the URI of an archived version of R `uri_m`, and the date at which it was archived `date`. `uri_mi` fields must be strings and `datei` fields must be strings, [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601)-formatted dates.
+The return value must be a list of 2-tuples: `[(uri_m1, date1), (uri_m2, date2), ...]` . Each pair `(uri_m, date)` contains the URI of an archived version of R `uri_m`, and the date at which it was archived `date`. `uri_mi` fields must be strings and `datei` fields must be strings, [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601)-formatted dates.
   * `get_memento(uri_r, date)` class function (alternative): This function will be called by the TimeGate to retrieve the best Memento for `uri_` at the date `date`. Use it if the API cannot return the entire history for a resource efficiently or to bypass the TimeGate's best Memento selection.
 The parameter `uri_r` is a Python string representing the requested URI-R.
 The parameter `date` is a Python `datetime.DateTime` object.
-In this case, the return value will contain only one pair: `(uri_m, date)` which is the best memento that the handler could provide taking into account the limits of the API. The `uri_m` field must be a string and the `date` fields must be a string, [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601)-formatted date.
+In this case, the return value will contain only one 2-tuple: `(uri_m, date)` which is the best memento that the handler could provide taking into account the limits of the API. The `uri_m` field must be a string and the `date` fields must be a string, [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601)-formatted date.
 
 An example handler is provided in`core/extension/` and can be edited to match your web server's requirements:
 - `example.py`
