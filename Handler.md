@@ -34,13 +34,14 @@ In this case, the return value will contain only one 2-tuple: `(uri_m, date)` wh
   * All return values `uri_m` must be strings.
   * All return values `date` must be strings representing dates. Prefer the [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format for the dates.
 
-An example handler is provided in`core/extension/` and can be edited to match your web server's requirements:
-- `example.py`
+## Example
+A simple example handler is provided in`core/handler/` and can be edited to match your web server's requirements:
+- See [example.py](https://github.com/mementoweb/timegate/blob/master/core/handler/example.py) Which returns static lists.
 
-Other handlers examples are provided for real world APIs in `core/extensions_all/`:
-- [arXiv.org](http://arxiv.org/help/oa/index): `arxiv.py`
-- [wikipedia.org](https://www.wikipedia.org): `wikipedia.py`
-- [GitHub.com](https://developer.github.com/v3/): `github.py`
+Other handlers examples are provided for real world APIs in `core/handler_examples/` for instance:
+- [arXiv.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/arxiv.py) Where the Original Resources are the e-prints of http://arxiv.org/
+- [wikipedia.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/wikipedia.py) Where the Original Resources are the articles of https://www.wikipedia.org/
+- [github.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/github.py) Where the Original Resources are the repositories, trees (branches and directories), files and raw files.
 
 Other scraping Handlers examples are provided for real world resources without any API:
 - [Canadian Web Archives](http://www.collectionscanada.gc.ca/webarchives/) `can.py`
