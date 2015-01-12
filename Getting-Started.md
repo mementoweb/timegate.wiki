@@ -26,13 +26,13 @@ To stop the server:
 - If by mistake the PID is not stored but the TimeGate is still running, list all uwsgi processes using `ps ux | grep uwsgi`, identify the TimeGate process from the `COMMAND` column and kill it using `kill -INT  <PID>`.
 
 ## Handler
-Once the server is running with a handler that was provided, [edit it or create a new one](https://github.com/mementoweb/timegate/wiki/Handler) to match your website's specifications.
+Once the server is successfully running with an example handler that was provided, [edit it or create a new one](https://github.com/mementoweb/timegate/wiki/Handler) that retrieves all URI-Ms given the URI-R of one of your specific web resources.
 
 ## Memento Headers
-The Memento protocol mainly works with HTTP headers. Add now the [required headers](https://github.com/mementoweb/timegate/wiki/HTTP-Response-Headers) to your website's HTTP responses. 
+The Memento protocol mainly works with HTTP headers. Now add the [required headers](https://github.com/mementoweb/timegate/wiki/HTTP-Response-Headers) to your web server's HTTP responses. 
 
-## Configuring the server
-Finally, edit the [config.ini](https://github.com/mementoweb/timegate/wiki/Configuration) file to match your server characteristics. 
+## Configuring the TimeGate
+Finally, enter the TimeGate's `HOST` location in the [config.ini](https://github.com/mementoweb/timegate/wiki/Configuration) file. Also edit the other parameters' default values to your preferences. 
 
 ## Memento compliance
 That's it. The basic Memento functionalities are here and your web server is now Memento compliant. See the [wiki page](https://github.com/mementoweb/timegate/wiki/Advanced-Features) for advanced features.
