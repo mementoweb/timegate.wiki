@@ -7,7 +7,7 @@ Its role is simple: to retrieve the list of URI-Ms (with their archival dates) g
 - If no API is present: The list can be retrieved from many different ways. Page scraping, rule-based or even in a static manner. Anything will do.
 - If the history cannot be retrieved entirely: The handler can implement an alternative function that returns one single URI-M and its archival datetime given both URI-R and the datetime the user requested. 
 - If the TimeGate's algorithms that select the best Memento for a requested date do not apply to the system:
-Implementing the alternative function could also be used to bypass these algorithms. This is particularly useful if there are restrictions, special cases or limitations for Mementos access. 
+Implementing the alternative function could also be used to bypass these algorithms. This is particularly useful if there are performance concerns, special cases or access restriction for Mementos. 
 
 ## Requirements
 ![code_architecture]
@@ -15,12 +15,11 @@ Implementing the alternative function could also be used to bypass these algorit
 
 A handler require to have the following:
 
-- It must a python file placed in the `core.extension` module (which is the `core/extension/` folder). And it must be unique. If several classes are needed, consider adding the handler manually in the [configuration file](https://github.com/mementoweb/timegate/wiki/Configuration).
-- A handler must extend the `core.handler.Handler` base-class.
-- Implement the `get_all_mementos(self, uri_r)` class function. This function is called by the TimeGate to retrieve the history an original resource `uri_r`.
-The return value must be a list of pairs: `[(uri_m1, date1), (uri_m2, date2), ...]` . Each pair `(uri_m, date)` contains the URI of an archived version of R `uri_m`, and the date at which it was archived `date`. 
-All URI fields must be strings and all Date fields must be strings, [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601)-formatted dates.
-- If the API cannot return the entire history for a resource, the handler must implement the `get_memento(self, uri_r, date)` function. This function will be called by the TimeGate to retrieve the best Memento for `uri_` at the date `date`.
+- It must a python file placed in the `core.handler` module (which is the `core/handler/` folder). And it must be unique. If several classes are needed, consider adding the handler manually in the [configuration file](https://github.com/mementoweb/timegate/wiki/Configuration).
+- A handler must extend the `core.handler_baseclass.Handler` base-class.
+- Implement either one of the following:
+  * `get_all_mementos(uri_r)` class function: This function is called by the TimeGate to retrieve the history an original resource `uri_r`. The return value must be a list of pairs: `[(uri_m1, date1), (uri_m2, date2), ...]` . Each pair `(uri_m, date)` contains the URI of an archived version of R `uri_m`, and the date at which it was archived `date`. All URI fields must be strings and all Date fields must be strings, [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601)-formatted dates.
+  * `get_memento(uri_r, date)` function. This function will be called by the TimeGate to retrieve the best Memento for `uri_` at the date `date`. Use it if the API cannot return the entire history for a resource or to bypass the TimeGate's best Memento selection.
 In this case, the return value will contain only one pair: `(uri_m, date)` which is the best memento that the handler could provide taking into account the limits of the API.
 
 An example handler is provided in`core/extension/` and can be edited to match your web server's requirements:
