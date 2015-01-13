@@ -16,7 +16,7 @@ Example:
  
 
 ## Other fields
-- `handler_class` (Optional) Python module path to a handler class. This is useful if the handler is composed of several classes. Or to quickly switch between handlers. If this parameter is not provided, the program will search for handler classes in `core.handler`. 
+- `handler_class` (Optional) Python module path to a handler class. This is useful if the handler is composed of several classes or to quickly switch between handlers. If this parameter is not provided, the program will search for handler classes in `core.handler`. For example: `handler_class = core.handler_examples.wikipedia.WikipediaHandler`
 - `api_time_out` Time, in seconds, before a request to an API times out when using the `Handler.request()` function. Default 6 seconds
 - `base_uri` (Optional) String that will be prepended to requested URI if missing. This can be used to shorten the request URI and to avoid repeating the base URI that is common to all resources. Default empty
   * For example, suppose the TimeGate is deployed at `http://tg.example.com`
