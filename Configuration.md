@@ -1,13 +1,13 @@
 # Configuring the server
-Edit the config file: `conf/config.ini`.
+Edit the [config file](https://github.com/mementoweb/timegate/blob/master/conf/config.ini): `conf/config.ini`.
 
 ## Mandatory field
 `host` The server's base URI. This is the URI on which the TimeGate is deployed. No default values
 
 Example:
-- Suppose TimeGate is running at `http://tg.example.com` 
+- Suppose TimeGate is running at `http://tg.example.com` and `URI-R` refers to an Orignal Resource's URI.
 - Then it will respond to TimeGate requests at `http://tg.example.com/timegate/URI-R`
-- And it will respond to TimeMap requests at `http://tg.example.com/timemap/link/URI-R` and  `http://tg.example.com/timemap/json/URI-R`
+- And it will respond to [TimeMap](https://github.com/mementoweb/timegate/wiki/Advanced-Features) requests at `http://tg.example.com/timemap/link/URI-R` and  `http://tg.example.com/timemap/json/URI-R` if the feature is enabled.
 
 ## Important field
 `is_vcs` When `true`, the resource is considered complete, thus the best memento for a time T will be the closest *before* T. When `false`, the history is considered to be snapshots, thus the best memento is the *absolute* closest to the requested date. 
