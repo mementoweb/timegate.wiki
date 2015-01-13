@@ -16,4 +16,4 @@ Other fields:
 - `cache_activated` When `true`, the cache stores the entire history of an Original Resource from handlers that allows batch `get_all_mementos(uri_r)` requests. It can then respond from cache if the value is fresh enough. If a requests contains the header `Cache-Control: no-cache` the server will not respond from cache. When `false` the cache files are not created. Default `true`.
 - `cache_refresh_time` tolerance in seconds, for which it is assumed that a history didn't change. Any TimeGate request for a datetime past this (or any TimeMap request past this) will trigger a refresh of the cached history. Default 86400 seconds (one day).
 - `cache_directory` Relative path for data files. Do not add any other file to this directory as they could be deleted. Each file represents an entire history of an Original Resource. Default `cache/`.
-- `cache_max_values` The maximum number of values in the cache. There is at most one file per URI-R.
+- `cache_max_values` Maximum number of URI-Rs for which its entire history is stored. This is then the number of files in the `cache_directory`.
