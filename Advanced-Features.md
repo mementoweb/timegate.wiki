@@ -18,6 +18,7 @@ And suppose the TimeGate/TimeMap server's `host` configuration is set to `http:/
 Then, HTTP responses from the TimeGate will include the following:
 - `<http://timegate.example.com/timemap/link/http://www.example.com/resourceA>; rel="timemap"; type="application/link-format"`
 - `<http://timegate.example.com/timemap/json/http://www.example.com/resourceA>; rel="timemap"; type="application/json"`
+
 Now a user can request an `HTTP GET` on one of those link and the server's response will have a `200 OK` status code and its body will be the TimeMap.
 
 # HandlerErrors
