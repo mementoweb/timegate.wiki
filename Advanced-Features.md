@@ -21,5 +21,5 @@ Then, HTTP responses from the TimeGate will include the following:
 Custom error messages can be sent to the client using the custom exception module.
 `from errors.timegateerrors import HandlerError`
 For instance, a custom message with HTTP status `400` and body `Custom error message` can be sent using:
-`raise HandlerError("Custom error message", status=400)`
-Raising a HandlerError will stop the request and not return any Memento to the client.
+`raise HandlerError("Custom error message", status=400)`.
+Raising a `HandlerError` will stop the request and not return any Memento to the client.
