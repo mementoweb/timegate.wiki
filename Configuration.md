@@ -2,15 +2,18 @@
 Edit the [config file](https://github.com/mementoweb/timegate/blob/master/conf/config.ini): `conf/config.ini`.
 
 ## Mandatory field
-`host` The server's base URI. This is the URI on which the TimeGate is deployed. No default values
+`host` Is the server's base URI. This is the URI on which the TimeGate is deployed. No default value.
 
 Example:
 - Suppose TimeGate is running at `http://tg.example.com` and `URI-R` refers to an Orignal Resource's URI.
-- Then it will respond to TimeGate requests at `http://tg.example.com/timegate/URI-R`
-- And it will respond to [TimeMap](https://github.com/mementoweb/timegate/wiki/Advanced-Features) requests at `http://tg.example.com/timemap/link/URI-R` and  `http://tg.example.com/timemap/json/URI-R` if the feature is enabled.
+- The program will respond to TimeGate requests at `http://tg.example.com/timegate/URI-R`
+- The program will respond to [TimeMap](https://github.com/mementoweb/timegate/wiki/Advanced-Features) requests at `http://tg.example.com/timemap/link/URI-R` and  `http://tg.example.com/timemap/json/URI-R` if the feature is enabled.
 
 ## Important field
-`is_vcs` When `true`, the resource is considered complete, thus the best memento for a time T will be the closest *before* T. When `false`, the history is considered to be snapshots, thus the best memento is the *absolute* closest to the requested date. 
+`is_vcs` The type of archive affects the best Memento selection algorithm. Default `false`. 
+- When `false`, the history is considered to be snapshots taken at some points in time, thus the best memento is the *absolute* closest to the requested date.
+- When `true`, the history the handler returns is considered to be from a version control system. In other words, the history represents every change that was made to the Original Resource and the exact datetimes of the change. In this case, the best Memento for a requested datetime T will be the closest *before* T.
+ 
 
 ## Other fields
 - `api_time_out` Time, in seconds, before a request to an API times out when using the `Handler.request()` function. Default 6 seconds
