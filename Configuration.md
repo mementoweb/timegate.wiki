@@ -1,10 +1,19 @@
-## Configuring the server
-Config file: `conf/config.ini`
-- `host` The server's base URI
-- `api_time_out` Time, in seconds, before a request to an API times out. Default 5 seconds
-- `is_vcs` When `true`, the resource is considered complete, thus the best memento for a date D will be the closest *before* D. When `false`, the history is considered to be snapshots, thus the best memento is the *absolute* closest to the requested date.
-- `base_uri` (Optional) String that will be prepended to requested URI if missing. This can be used to shorten the request URI and to avoid repeating the base URI that is common to all resources. For example using `base_uri = http://` or `base_uri = https://example.com/long/path/to/all/resources/`.
-- `cache_activated` When `true`, the cache stores TimeMap (from APIs that allows batch `get_all_mementos` requests. When false the cache files are not created.
-- `cache_refresh_time` Time in seconds, for which it is assumed that a TimeMap didn't change. Any TimeGate request for a datetime past this period (or any TimeMap request past this period) will trigger a refresh of the cached value. Default 3600 seconds
-- `cache_directory` Relative path for data and lock files
-- `cache_max_size` The maximum size of the cache directory, in MB. The cache will start deleting values before this limit is reached.
+# Configuring the server
+Edit the config file: `conf/config.ini`.
+
+Mandatory fields:
+- `host` The server's base URI. No default values
+
+Important fields:
+- `is_vcs` When `true`, the resource is considered complete, thus the best memento for a time T will be the closest *before* T. When `false`, the history is considered to be snapshots, thus the best memento is the *absolute* closest to the requested date. 
+
+Other fields:
+- `api_time_out` Time, in seconds, before a request to an API times out when using the `Handler.request()` function. Default 6 seconds
+- `base_uri` (Optional) String that will be prepended to requested URI if missing. This can be used to shorten the request URI and to avoid repeating the base URI that is common to all resources. For example using `base_uri = http://` or `base_uri = https://example.com/long/path/to/all/resources/`. Default empty
+- `use_timemap` When `true`, the TimeGate adds TimeMaps links to its (non error) responses. Default `false`
+
+[Cache](https://github.com/mementoweb/timegate/wiki/Cache) parameters:
+- `cache_activated` When `true`, the cache stores the entire history of an Original Resource from handlers that allows batch `get_all_mementos(uri_r)` requests. It can then respond from cache if the value is fresh enough. If a requests contains the header `Cache-Control: no-cache` the server will not respond from cache. When `false` the cache files are not created. Default `true`.
+- `cache_refresh_time` tolerance in seconds, for which it is assumed that a history didn't change. Any TimeGate request for a datetime past this (or any TimeMap request past this) will trigger a refresh of the cached history. Default 86400 seconds (one day).
+- `cache_directory` Relative path for data files. Do not add any other file to this directory as they could be deleted. Each file represents an entire history of an Original Resource. Default `cache/`.
+- `cache_max_values` The maximum number of values in the cache. There is at most one file per URI-R.
