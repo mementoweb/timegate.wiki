@@ -24,7 +24,7 @@ Example:
   * Then, Setting `base_uri = http://resource.example.com/res/` will allow short requests such as for example `http://tg.example.com/timegate/URI-Ri` instead of `http://tg.example.com/timegate/http://resource.example.com/res/URI-Ri`.
 - `use_timemap` When `true`, the TimeGate adds TimeMaps links to its (non error) responses. Default `false`
 
-[Cache](https://github.com/mementoweb/timegate/wiki/Cache) parameters:
+## [Cache](https://github.com/mementoweb/timegate/wiki/Cache) parameters:
 - `cache_activated` When `true`, the cache stores the entire history of an Original Resource from handlers that allows batch `get_all_mementos(uri_r)` requests. It can then respond from cache if the value is fresh enough. If a requests contains the header `Cache-Control: no-cache` the server will not respond from cache. When `false` the cache files are not created. Default `true`.
 - `cache_refresh_time` tolerance in seconds, for which it is assumed that a history didn't change. Any TimeGate request for a datetime past this (or any TimeMap request past this) will trigger a refresh of the cached history. Default 86400 seconds (one day).
 - `cache_directory` Relative path for data files. Do not add any other file to this directory as they could be deleted. Each file represents an entire history of an Original Resource. Default `cache/`.
