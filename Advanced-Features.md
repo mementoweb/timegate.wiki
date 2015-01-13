@@ -2,17 +2,17 @@
 The TimeGate can easily be used as a TimeMap server too.
 ## Requirements
 For that there are two requirements:
-- The Handler must implement the `get_all_mementos(uri_r)` function to return the entire list of URI-Ms for a resource that will be converted into a TimeMap.
+- The Handler must implement the `get_all_mementos(uri_r)` function to return the entire history of an Original Resource.
 - The `conf/config.ini` file must have the variable `use_timemap = true`.
+
 ## Resulting links
-Once this setup is in place, the TimeGate responses' `Link:` header will contain two new relations:
+Once this setup is in place, the TimeGate responses' `Link` header will contain two new relations:
 - `<HOST/timemap/link/URI-R>; rel="timemap"; type="application/link-format"`
 - `<HOST/timemap/json/URI-R>; rel="timemap"; type="application/json"`
 
 Where `HOST` is the base URI of the program and `URI-R` is the URI of the Original Resource.
 
-Upon a user's HTTP `GET` request on those links, the first one will serve [regular Memento TimeMaps](http://www.mementoweb.org/guide/rfc/#Pattern6) with `MIME` type `application/link-format`.
-The other link will serve [JSON TimeMaps](http://mementoweb.org/timemap-json/).
+When a user requests an `HTTP GET` on those links, the TimeGate will serve [regular Memento TimeMaps](http://www.mementoweb.org/guide/rfc/#Pattern6) and [JSON TimeMaps](http://mementoweb.org/timemap-json/) respectively.
 
 ## Example
 For example, suppose `http://www.example.com/resourceA` is the URI-R of an Original Resource.
