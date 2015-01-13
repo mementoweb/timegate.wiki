@@ -1,9 +1,9 @@
 ### TimeMaps
 The TimeGate can be used as a TimeMap server too. For that there are two requirements:
-- The Handler must implement the `get_all_mementos(uri_r)` function. To return the entire list of URI-Ms for a resource that will be converted into a TimeMap.
-- The `conf/config.ini` file must have the `use_timemap` variable set to `true`.
+- The Handler must implement the `get_all_mementos(uri_r)` function to return the entire list of URI-Ms for a resource that will be converted into a TimeMap.
+- The `conf/config.ini` file must have the variable `use_timemap = true`.
 
-Once this is done, the response `Link:` headers from the TimeGate will contain two new relations among the other regular TimeGate responses:
+Once this is done, the response's `Link:` header from the TimeGate will contain two new relations among the other regular TimeGate responses:
 - `<HOST/timemap/link/URI-R>; rel="timemap"; type="application/link-format"`
 - `<HOST/timemap/json/URI-R>; rel="timemap"; type="application/json"`
 
