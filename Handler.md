@@ -45,4 +45,4 @@ Other handlers examples are provided for real world APIs in `core/handler_exampl
 - [github.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/github.py) Where the Original Resources are the repositories, trees (branches and directories), files and raw files.
 
 Other scraping Handlers examples are provided for real world resources without any API:
-- [Canadian Web Archives](http://www.collectionscanada.gc.ca/webarchives/) `can.py`
+- [can.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/can.py) Where the Original Resources are the archives stored in http://www.collectionscanada.gc.ca/webarchives/ 
