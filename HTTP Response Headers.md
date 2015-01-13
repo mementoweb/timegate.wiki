@@ -1,7 +1,7 @@
 # Memento and HTTP
 The Memento framework requires specific HTTP headers in order to work properly. They must be added to the server's response headers for any Original Resources or Mementos request.
 
-Intuitively, a user needs to be able to know which server to contact to do the time negotiation. Hence a link to the TimeGate is needed from both the Original Resource and the Mementos. Additionally, a Memento is defined by what Original Resource it is the snapshot of, and the date time at which it was created. Thus, it must carry a link to its Original Resource and a date time information. 
+Intuitively, a user needs to be able to know which server to contact to do the time negotiation. Hence a link to the TimeGate is needed from both the Original Resource and the Mementos. Additionally, a Memento is defined by an Original Resource it is the snapshot of, and the date time at which it was created. Thus, it carries a link to its Original Resource and a datetime information. 
 
 ## Example
 Let's take the following example: Suppose a server is handling requests for the following URIs.
