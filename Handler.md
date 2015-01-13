@@ -15,7 +15,7 @@ Implementing the alternative function could also be used to bypass these algorit
 
 A handler require to have the following:
 
-- It must a python file placed in the `core.handler` module (which is the `core/handler/` folder). And it must be unique. If several classes are needed, consider adding the handler manually in the [configuration file](https://github.com/mementoweb/timegate/wiki/Configuration).
+- It must a python file placed in the `core.handler` module (which is the `core/handler/` folder). And it must be unique. If several classes are needed, or to switch quickly between handlers, consider adding the handler module path manually in the [configuration file](https://github.com/mementoweb/timegate/wiki/Configuration).
 - A handler must extend the `core.handler_baseclass.Handler` base-class.
 - Implement at least one of the following:
   * `get_all_mementos(uri_r)` class function: This function is called by the TimeGate to retrieve the history an original resource `uri_r`.
