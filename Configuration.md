@@ -1,15 +1,23 @@
 # Configuring the server
 Edit the config file: `conf/config.ini`.
 
-Mandatory fields:
-- `host` The server's base URI. No default values
+## Mandatory field
+`host` The server's base URI. This is the URI on which the TimeGate is deployed. No default values
 
-Important fields:
-- `is_vcs` When `true`, the resource is considered complete, thus the best memento for a time T will be the closest *before* T. When `false`, the history is considered to be snapshots, thus the best memento is the *absolute* closest to the requested date. 
+Example:
+- Suppose TimeGate is running at `http://tg.example.com` 
+- Then it will respond to TimeGate requests at `http://tg.example.com/timegate/URI-R`
+- And it will respond to TimeMap requests at `http://tg.example.com/timemap/link/URI-R` and  `http://tg.example.com/timemap/json/URI-R`
 
-Other fields:
+## Important field
+`is_vcs` When `true`, the resource is considered complete, thus the best memento for a time T will be the closest *before* T. When `false`, the history is considered to be snapshots, thus the best memento is the *absolute* closest to the requested date. 
+
+## Other fields
 - `api_time_out` Time, in seconds, before a request to an API times out when using the `Handler.request()` function. Default 6 seconds
-- `base_uri` (Optional) String that will be prepended to requested URI if missing. This can be used to shorten the request URI and to avoid repeating the base URI that is common to all resources. For example using `base_uri = http://` or `base_uri = https://example.com/long/path/to/all/resources/`. Default empty
+- `base_uri` (Optional) String that will be prepended to requested URI if missing. This can be used to shorten the request URI and to avoid repeating the base URI that is common to all resources. Default empty
+  * For example, suppose the TimeGate is deployed at `http://tg.example.com`
+  * Suppose every Original Resources `URI-Ri` has the following format `http://resource.example.com/res/URI-Ri`
+  * Then, Setting `base_uri = http://resource.example.com/res/` will allow short requests such as for example `http://tg.example.com/timegate/URI-Ri` instead of `http://tg.example.com/timegate/http://resource.example.com/res/URI-Ri`.
 - `use_timemap` When `true`, the TimeGate adds TimeMaps links to its (non error) responses. Default `false`
 
 [Cache](https://github.com/mementoweb/timegate/wiki/Cache) parameters:
