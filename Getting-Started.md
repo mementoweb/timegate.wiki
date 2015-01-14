@@ -11,14 +11,31 @@ To make web resources that is accessible on a web server fully Memento compliant
 ## The big picture
 The first thing to do is to understand [how the program is structured](https://github.com/mementoweb/timegate/wiki/The-Big-Picture).
 
-## Download and install the server
-Now [download](https://github.com/mementoweb/timegate/releases) the code and install the program. 
+## Installing the server
+The code can be obtained [here](https://github.com/mementoweb/timegate/releases).
+Download a zip or tar.gz archive into a directory of your choice.
+
+Decompress the zip files using:
+```bash
+$ unzip timegate-<version>.zip
+```
+
+Decompress tar.gz files using:
+```bash
+$ tar xvzf timegate-<version>.tar.gz
+```
+
+Navigate to the project root and install the dependencies using:
+```bash
+$ cd timegate-<version>
+$ sudo python setup.py install
+```
 
 ## Running the TimeGate
 Then try starting the TimeGate server with one of the handler that is already provided.
-To run it, there are two possibilities:
+To run it, first navigate to the directory `timegate-<version>`. Then, there are two possibilities:
 - Either execute `uwsgi --http :9999 --wsgi-file core/application.py --master` to deploy the TimeGate on `localhost:9999`. Add the option `--pidfile /path/to/file.pid` to store the process ID in a file.
-- Or edit the uWSGI configuration in `conf/timegate.ini` and then execute `uwsgi conf/timegate.ini`
+- Or edit the uWSGI launch configuration in `conf/timegate.ini` and then execute `uwsgi conf/timegate.ini`
 
 To stop the server:
 - Simply use `CTRL+C` if it is running in foreground.
