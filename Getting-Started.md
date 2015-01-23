@@ -32,7 +32,11 @@ $ echo 'uWSGI>=2.0.3 ConfigParser>=3.3.0r2 python-dateutil>=2.1 requests>=2.2.1 
 
 ## Running the TimeGate
 Then try starting the TimeGate server with one of the handler that is already provided.
-To run it, first navigate to the directory `timegate-<version>`. Then, there are two possibilities:
+To run it, first navigate to the directory:
+```bash
+$ cd timegate-<version>
+```
+Then, there are two possibilities:
 - Either execute `uwsgi --http :9999 --wsgi-file core/application.py --master` to deploy the TimeGate on `localhost:9999`. Add the option `--pidfile /path/to/file.pid` to store the process ID in a file.
 - Or edit the uWSGI launch configuration in `conf/timegate.ini` and then execute `uwsgi conf/timegate.ini`
 
