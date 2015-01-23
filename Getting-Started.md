@@ -25,10 +25,9 @@ Decompress tar.gz files using:
 $ tar xvzf timegate-<version>.tar.gz
 ```
 
-Navigate to the project root and install the dependencies using:
+Install the dependencies using:
 ```bash
-$ cd timegate-<version>
-$ sudo python setup.py install
+$ echo 'uWSGI>=2.0.3 ConfigParser>=3.3.0r2 python-dateutil>=2.1 requests>=2.2.1 werkzeug>=0.9.6 lxml>=3.4.1' | xargs pip install
 ```
 
 ## Running the TimeGate
