@@ -11,7 +11,7 @@ Implementing the alternative function could also be used to bypass these algorit
 
 ## Requirements
 ![code_architecture]
-(https://raw.githubusercontent.com/mementoweb/timegate/master/doc/code_architecture.png)
+(https://raw.githubusercontent.com/mementoweb/timegate/master/docs/code_architecture.png)
 
 A handler require to have the following:
 
