@@ -37,12 +37,12 @@ In this case, the return value will contain only one 2-tuple: `(uri_m, date)` wh
 
 ## Example
 A simple example handler is provided in`core/handler/` and can be edited to match your web server's requirements:
-- See [example.py](https://github.com/mementoweb/timegate/blob/master/core/handler/example.py) Which returns static lists.
+- See [example.py](https://github.com/mementoweb/timegate/blob/master/timegate/examples/simple.py) Which returns static lists.
 
 Other handlers examples are provided for real world APIs in `core/handler_examples/` for instance:
-- [arXiv.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/arxiv.py) Where the Original Resources are the e-prints of http://arxiv.org/
-- [wikipedia.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/wikipedia.py) Where the Original Resources are the articles of https://www.wikipedia.org/
-- [github.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/github.py) Where the Original Resources are the repositories, trees (branches and directories), files and raw files.
+- [arXiv.py](https://github.com/mementoweb/timegate/blob/master/timegate/examples/arxiv.py) Where the Original Resources are the e-prints of http://arxiv.org/
+- [wikipedia.py](https://github.com/mementoweb/timegate/blob/master/timegate/examples/wikipedia.py) Where the Original Resources are the articles of https://www.wikipedia.org/
+- [github.py](https://github.com/mementoweb/timegate/blob/master/timegate/examples/github.py) Where the Original Resources are the repositories, trees (branches and directories), files and raw files.
 
 Other scraping Handlers examples are provided for real world resources without any API:
-- [can.py](https://github.com/mementoweb/timegate/blob/master/core/handler_examples/can.py) Where the Original Resources are the archives stored in http://www.collectionscanada.gc.ca/webarchives/ 
+- [can.py](https://github.com/mementoweb/timegate/blob/master/timegate/examples/can.py) Where the Original Resources are the archives stored in http://www.collectionscanada.gc.ca/webarchives/ 
