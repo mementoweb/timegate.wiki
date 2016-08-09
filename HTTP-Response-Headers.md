@@ -5,7 +5,7 @@ Intuitively, a user needs to be able to know which server to contact to do the t
 
 ## Example
 Let's take the following example: Suppose a server is handling requests for the following URIs.
-![Image](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/uris_example.png)
+![Image](https://raw.githubusercontent.com/mementoweb/timegate/master/docs/uris_example.png)
 
 Each time a server responds to requests for any of these URIs, standards HTTP headers are returned. With Memento, the following headers are added:
 - For the Original Resource, add a "Link" header that points at its TimeGate
@@ -14,7 +14,7 @@ Each time a server responds to requests for any of these URIs, standards HTTP he
 - For each Memento, add a Memento-Datetime header that conveys the snapshot datetime
 
 Using the previous example, and supposing a TimeGate server is running at `http://example.com/timegate/`, Memento HTTP response headers for the Original Resource and one Memento look as follows.
-![Image](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/headers_example.png)
+![Image](https://raw.githubusercontent.com/mementoweb/timegate/master/docs/headers_example.png)
 
 ## To sum up
 
