@@ -7,17 +7,17 @@ The Mementos do not necessary need to be in the same web server as the Original 
 
 ### Client, Server and TimeGate
 This figure represents the current situation; Without date time negotiation, the client has to find by hand the URIs for the previous versions of a web resource. If they exists:
-![client_server.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server.png)
+![client_server.png](https://raw.githubusercontent.com/mementoweb/timegate/master/docs/client_server.png)
 To make this web resources Memento compliant, two things need to be added. The new components of the systems are the TimeGate and Memento HTTP headers at the web server's side:
-![client_server_tg.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/client_server_tg.png)
+![client_server_tg.png](https://raw.githubusercontent.com/mementoweb/timegate/master/docs/client_server_tg.png)
 With these links, the client now gets the address of the TimeGate when retrieving an Original Resource or a Memento. Then, he can use datetime negotiation with the TimeGate to get the URI of an archived version (`URI-M2`) of the Original Resource at specific a point in time (`T2`):
-![sequence.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/sequence.png)
+![sequence.png](https://raw.githubusercontent.com/mementoweb/timegate/master/docs/sequence.png)
 
 
 ### Architecture
 The TimeGate will manage the framework's logic in a generic manner. However, every web server has its specific way to store snapshots and to construct URI-Ms. Thus, a specific plugin must be written for every web server. Such a plugin is called a handler. A handler will typically talk to an API to return the list of URI-Ms given a URI-R, but there are several alternatives to this setup.
 
-![architecture.png](https://raw.githubusercontent.com/mementoweb/timegate/master/doc/architecture.png)
+![architecture.png](https://raw.githubusercontent.com/mementoweb/timegate/master/docs/architecture.png)
 
 The system can be seen as three components.
 
